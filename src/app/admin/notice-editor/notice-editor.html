@@ -1,0 +1,110 @@
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+  <!-- Forma -->
+  <div class="space-y-6 lg:col-span-7">
+    <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div class="mb-6 flex items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-brand-dark">Obaveštenje na početnoj strani</h2>
+          <p class="text-xs text-gray-500">Čestitke za praznike, neradni dani, važne informacije.</p>
+        </div>
+        <label class="flex cursor-pointer items-center gap-3">
+          <span class="text-sm font-semibold" [class.text-brand-lime]="draft().enabled" [class.text-gray-400]="!draft().enabled">
+            {{ draft().enabled ? 'Uključeno' : 'Isključeno' }}
+          </span>
+          <input type="checkbox" class="peer sr-only" [checked]="draft().enabled" (change)="update('enabled', $any($event.target).checked)" />
+          <span class="relative h-6 w-11 rounded-full bg-gray-200 transition-colors after:absolute after:top-0.5 after:left-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-brand-lime peer-checked:after:translate-x-5"></span>
+        </label>
+      </div>
+
+      <!-- Brzi šabloni -->
+      <div class="mb-6">
+        <p class="form-label">Brzi šabloni</p>
+        <div class="flex flex-wrap gap-2">
+          @for (p of presets; track p.label) {
+            <button type="button" (click)="applyPreset(p)" class="inline-flex items-center gap-2 rounded-xl bg-gray-100 px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-lime-100 hover:text-brand-lime-hover">
+              <i [class]="p.icon"></i> {{ p.label }}
+            </button>
+          }
+        </div>
+        <p class="mt-2 text-xs text-gray-400">Za „Ne radimo od–do” prvo izaberite datume ispod, pa kliknite šablon – datumi se upisuju u tekst.</p>
+      </div>
+
+      <div class="space-y-5">
+        <div>
+          <label class="form-label" for="n-title">Naslov</label>
+          <input id="n-title" type="text" maxlength="120" class="form-input" [value]="draft().title" (input)="update('title', $any($event.target).value)" placeholder="npr. Srećan Božić!" />
+        </div>
+        <div>
+          <label class="form-label" for="n-msg">Poruka</label>
+          <textarea id="n-msg" rows="4" maxlength="600" class="form-input" [value]="draft().message" (input)="update('message', $any($event.target).value)" placeholder="Tekst obaveštenja..."></textarea>
+          <p class="mt-1 text-right text-xs text-gray-400">{{ draft().message.length }}/600</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label class="form-label" for="n-from">Prikazuj od (opciono)</label>
+            <input id="n-from" type="date" class="form-input" [value]="draft().showFrom ?? ''" (change)="update('showFrom', $any($event.target).value || null)" />
+          </div>
+          <div>
+            <label class="form-label" for="n-until">Prikazuj do (opciono)</label>
+            <input id="n-until" type="date" class="form-input" [min]="draft().showFrom ?? ''" [value]="draft().showUntil ?? ''" (change)="update('showUntil', $any($event.target).value || null)" />
+          </div>
+        </div>
+        <p class="-mt-2 text-xs text-gray-500"><i class="fa-regular fa-clock mr-1"></i> {{ scheduleInfo() }}</p>
+
+        <div>
+          <p class="form-label">Stil</p>
+          <div class="flex flex-wrap gap-2">
+            @for (s of styles; track s.id) {
+              <button type="button" (click)="update('style', s.id)" class="rounded-xl border-2 px-3 py-2 text-xs font-semibold transition-colors" [class]="draft().style === s.id ? 'border-brand-lime bg-lime-50 text-brand-dark' : 'border-gray-200 text-gray-600 hover:border-gray-300'">
+                {{ s.label }}
+              </button>
+            }
+          </div>
+        </div>
+
+        <div>
+          <p class="form-label">Ikonica</p>
+          <div class="flex flex-wrap gap-2">
+            @for (icon of icons; track icon) {
+              <button type="button" (click)="update('icon', icon)" class="flex h-10 w-10 items-center justify-center rounded-xl border-2 transition-colors" [class]="draft().icon === icon ? 'border-brand-lime bg-lime-50 text-brand-lime' : 'border-gray-200 text-gray-500 hover:border-gray-300'" [attr.aria-label]="icon">
+                <i [class]="icon"></i>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-gray-100 pt-6">
+        <button class="btn-primary" (click)="save()" [disabled]="saving() || !dirty()">
+          @if (saving()) { <i class="fa-solid fa-spinner fa-spin"></i> } @else { <i class="fa-solid fa-floppy-disk"></i> } Sačuvaj
+        </button>
+        <button class="btn-secondary" (click)="reset()" [disabled]="!dirty()">Poništi izmene</button>
+        @if (message(); as m) {
+          <span class="text-sm font-semibold" [class.text-green-600]="m.ok" [class.text-red-600]="!m.ok">{{ m.text }}</span>
+        } @else if (dirty()) {
+          <span class="text-xs text-amber-600">Imate nesačuvane izmene.</span>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Pregled -->
+  <div class="lg:col-span-5">
+    <div class="sticky top-28 space-y-3">
+      <div class="flex items-center justify-between">
+        <p class="form-label !mb-0">Pregled</p>
+        <span class="rounded-full px-2.5 py-1 text-[11px] font-bold" [class]="visibleNow() ? 'bg-lime-100 text-brand-lime-hover' : 'bg-gray-100 text-gray-500'">
+          {{ visibleNow() ? 'VIDLJIVO NA SAJTU' : 'NIJE VIDLJIVO' }}
+        </span>
+      </div>
+      <div class="rounded-2xl border border-dashed border-gray-200 bg-brand-gray-bg p-4" [class.opacity-50]="!visibleNow()">
+        @if (draft().title || draft().message) {
+          <app-notice-banner [notice]="draft()" />
+        } @else {
+          <p class="py-8 text-center text-sm text-gray-400">Unesite naslov ili poruku da vidite pregled.</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

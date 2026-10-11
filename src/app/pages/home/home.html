@@ -1,0 +1,106 @@
+<!-- Editabilno obaveštenje (praznici, neradni dani...) – upravlja se iz admin panela -->
+@if (noticeService.visible()) {
+  <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+    <app-notice-banner [notice]="noticeService.notice()" />
+  </div>
+}
+
+<!-- Hero -->
+<section class="relative overflow-hidden bg-gradient-to-b from-white via-brand-gray-bg to-brand-gray-bg pt-8 pb-16 lg:pt-16 lg:pb-24">
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+      <div class="space-y-6 text-center lg:col-span-7 lg:text-left">
+        <span class="inline-flex items-center gap-2 rounded-full bg-lime-100 px-3 py-1.5 text-xs font-bold tracking-wide text-brand-lime-hover uppercase">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-brand-lime"></span> Estetska i savremena stomatologija
+        </span>
+        <h1 class="text-4xl leading-tight font-extrabold text-brand-dark sm:text-5xl lg:text-6xl">
+          Zdrav i blistav osmeh koji uliva <span class="text-brand-lime underline decoration-lime-300 decoration-wavy">poverenje</span>.
+        </h1>
+        <p class="mx-auto max-w-2xl text-lg text-brand-text-muted lg:mx-0">
+          Dobrodošli u LMS Dental Studio. Pod stručnim vođstvom <strong>Dr. Žane Vlahović - Kovačević</strong>, pružamo kompletne stomatološke usluge
+          uz primenu najsavremenijih materijala i bezbolnih metoda.
+        </p>
+        <div class="flex flex-col justify-center gap-4 pt-2 sm:flex-row lg:justify-start">
+          <a routerLink="/kontakt" class="rounded-xl bg-brand-lime px-8 py-4 text-base font-bold text-white shadow-lg shadow-lime-500/25 transition-all hover:-translate-y-0.5 hover:bg-brand-lime-hover">
+            <i class="fa-solid fa-calendar-check mr-2"></i> Zakažite besplatne konsultacije
+          </a>
+          <a routerLink="/cenovnik" class="rounded-xl border-2 border-gray-200 bg-white px-8 py-4 text-base font-bold text-brand-dark transition-all hover:bg-gray-50">
+            <i class="fa-solid fa-list-ul mr-2 text-brand-lime"></i> Pogledajte cenovnik
+          </a>
+        </div>
+        <div class="flex items-center justify-center gap-8 pt-6 text-sm font-medium text-gray-500 lg:justify-start">
+          <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-lg text-brand-lime"></i> Garancija kvaliteta</div>
+          <div class="flex items-center gap-2"><i class="fa-solid fa-face-smile text-lg text-brand-lime"></i> Bezbolni tretmani</div>
+        </div>
+      </div>
+
+      <div class="relative lg:col-span-5">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="absolute -top-4 -left-4 -z-10 h-72 w-72 rounded-full bg-brand-lime/20 blur-3xl"></div>
+          <div class="rounded-3xl border border-gray-100 bg-white p-4 shadow-xl">
+            <img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80"
+              alt="LMS Dental Studio enterijer"
+              class="h-80 w-full rounded-2xl object-cover lg:h-96"
+            />
+            <div class="mt-4 flex items-center justify-between rounded-xl bg-brand-dark p-4 text-white">
+              <div>
+                <p class="text-sm font-bold">{{ site.doctor }}</p>
+                <p class="text-xs text-gray-400">Glavni stomatolog & osnivač</p>
+              </div>
+              <span class="rounded-lg bg-brand-lime/20 px-3 py-1 text-xs font-semibold text-brand-lime">Radnička 63</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Aktuelno -->
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-dark to-brand-darker p-6 text-white shadow-xl lg:p-8">
+    <i class="fa-solid fa-bullhorn absolute -right-10 -bottom-10 text-9xl opacity-10"></i>
+    <div class="mb-6 flex items-center gap-3">
+      <span class="rounded-lg bg-brand-lime p-2"><i class="fa-solid fa-bullhorn text-xl"></i></span>
+      <div>
+        <h2 class="text-xl font-bold">Aktuelna Obaveštenja & Vesti</h2>
+        <p class="text-xs text-gray-400">Budite u toku sa radom naše ordinacije</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      @for (a of announcements; track a.title) {
+        <div class="rounded-xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition-colors hover:border-brand-lime/50">
+          <div class="mb-2 flex items-center justify-between text-xs font-bold" [class.text-brand-lime]="a.highlight" [class.text-gray-400]="!a.highlight">
+            <span><i class="mr-1" [class]="a.tagIcon"></i> {{ a.tag }}</span>
+            <span>{{ a.when }}</span>
+          </div>
+          <h3 class="mb-2 text-base font-semibold">{{ a.title }}</h3>
+          <p class="text-sm leading-relaxed text-gray-300">{{ a.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Usluge -->
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <div class="mx-auto mb-16 max-w-3xl text-center">
+    <h2 class="mb-4 text-3xl font-extrabold text-brand-dark">Naše Stomatološke Usluge</h2>
+    <p class="text-brand-text-muted">Nudimo sveobuhvatnu negu Vaših zuba uz upotrebu vrhunske tehnologije i visoko kvalitetnih estetskih materijala.</p>
+  </div>
+  <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+    @for (s of services; track s.title) {
+      <div class="group rounded-2xl border border-gray-100 bg-white p-8 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md">
+        <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-lime-50 text-brand-lime transition-colors group-hover:bg-brand-lime group-hover:text-white">
+          <i class="fa-solid text-2xl" [class]="s.icon"></i>
+        </div>
+        <h3 class="mb-3 text-xl font-bold text-brand-dark">{{ s.title }}</h3>
+        <p class="mb-4 text-sm leading-relaxed text-brand-text-muted">{{ s.text }}</p>
+        <a routerLink="/cenovnik" class="flex items-center gap-1 text-sm font-bold text-brand-lime hover:text-brand-lime-hover">
+          Cene usluga <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    }
+  </div>
+</section>

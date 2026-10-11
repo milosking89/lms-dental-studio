@@ -1,0 +1,47 @@
+<footer class="border-t border-gray-800 bg-brand-darker pt-12 pb-8 text-gray-400">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-8 border-b border-gray-800 pb-12 md:grid-cols-4">
+      <div class="space-y-4">
+        <span class="text-xl font-extrabold tracking-tight text-white">LMS <span class="text-brand-lime">DENTAL</span></span>
+        <p class="text-xs leading-relaxed text-gray-400">Estetska i savremena stomatologija. {{ site.doctor }}.</p>
+        <p class="text-xs text-gray-500">{{ site.address }}, Beograd</p>
+      </div>
+
+      <div>
+        <h4 class="mb-4 text-sm font-bold tracking-wider text-white uppercase">Brza navigacija</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a routerLink="/" class="transition-colors hover:text-brand-lime">Početna</a></li>
+          <li><a routerLink="/o-nama" class="transition-colors hover:text-brand-lime">O nama</a></li>
+          <li><a routerLink="/cenovnik" class="transition-colors hover:text-brand-lime">Cenovnik usluga</a></li>
+          <li><a routerLink="/kontakt" class="transition-colors hover:text-brand-lime">Kontakt & Zakazivanje</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="mb-4 text-sm font-bold tracking-wider text-white uppercase">Usluge</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a routerLink="/cenovnik" class="transition-colors hover:text-brand-lime">Estetsko beljenje zuba</a></li>
+          <li><a routerLink="/cenovnik" class="transition-colors hover:text-brand-lime">Cirkonijum krunice</a></li>
+          <li><a routerLink="/cenovnik" class="transition-colors hover:text-brand-lime">Kompozitni ispuni</a></li>
+          <li><a routerLink="/cenovnik" class="transition-colors hover:text-brand-lime">Čišćenje kamenca</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="mb-4 text-sm font-bold tracking-wider text-white uppercase">Zakazivanje</h4>
+        <p class="mb-3 text-xs text-gray-400">Za informacije i zakazivanje pozovite:</p>
+        <a [href]="site.phoneHref" class="inline-flex items-center gap-2 rounded-xl bg-brand-lime px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-brand-lime-hover">
+          <i class="fa-solid fa-phone"></i> {{ site.phoneDisplay }}
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center justify-between gap-4 pt-8 text-xs text-gray-500 sm:flex-row">
+      <p>&copy; {{ year }} LMS Dental Studio. Sva prava zadržana.</p>
+      <p>
+        {{ site.doctor }} • Radnička 63, Beograd
+        <a routerLink="/admin" class="ml-2 text-gray-700 hover:text-gray-400" title="Admin"><i class="fa-solid fa-lock"></i></a>
+      </p>
+    </div>
+  </div>
+</footer>

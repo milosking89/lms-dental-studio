@@ -1,0 +1,159 @@
+@if (pl.usingFallback()) {
+  <div class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+    <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+    Firestore trenutno nije dostupan – prikazuje se početni cenovnik iz koda i izmene neće raditi. Proverite Firebase konfiguraciju i pravila.
+  </div>
+}
+
+@if (isEmpty()) {
+  <div class="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-lime-200 bg-lime-50 p-6 sm:flex-row sm:items-center">
+    <div>
+      <p class="font-bold text-brand-dark">Cenovnik je prazan</p>
+      <p class="text-sm text-gray-600">Učitajte početne kategorije i usluge (iz prototipa), pa ih zatim menjajte.</p>
+    </div>
+    <button class="btn-primary" (click)="seed()" [disabled]="busy()"><i class="fa-solid fa-download"></i> Učitaj početni cenovnik</button>
+  </div>
+}
+
+<div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+  <!-- Leva kolona: dodavanje + kategorije -->
+  <div class="space-y-6 lg:col-span-4">
+    <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-lg font-bold text-brand-dark">Nova usluga</h2>
+      <form (ngSubmit)="addItem()" class="space-y-4">
+        <div>
+          <label class="form-label" for="ni-name">Naziv</label>
+          <input id="ni-name" name="name" class="form-input" [(ngModel)]="newItem.name" placeholder="npr. Vađenje zuba" maxlength="150" />
+        </div>
+        <div>
+          <label class="form-label" for="ni-price">Cena</label>
+          <input id="ni-price" name="price" class="form-input" [(ngModel)]="newItem.price" placeholder="npr. 3.500 RSD ili BESPLATNO" maxlength="60" />
+        </div>
+        <div>
+          <label class="form-label" for="ni-cat">Kategorija</label>
+          <select id="ni-cat" name="categoryId" class="form-input" [(ngModel)]="newItem.categoryId">
+            <option value="" disabled>Izaberite...</option>
+            @for (c of pl.categories(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+          </select>
+        </div>
+        <button type="submit" class="btn-primary w-full" [disabled]="busy() || !newItem.name.trim() || !newItem.price.trim() || !newItem.categoryId">
+          <i class="fa-solid fa-plus"></i> Dodaj uslugu
+        </button>
+      </form>
+    </div>
+
+    <div class="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-lg font-bold text-brand-dark">Kategorije</h2>
+        <button class="btn-icon" (click)="showCatForm.set(!showCatForm())" title="Nova kategorija"><i class="fa-solid" [class.fa-plus]="!showCatForm()" [class.fa-xmark]="showCatForm()"></i></button>
+      </div>
+
+      @if (showCatForm()) {
+        <form (ngSubmit)="addCategory()" class="mb-4 space-y-3 rounded-xl bg-gray-50 p-3">
+          <input name="catName" class="form-input-sm" [(ngModel)]="newCat.name" placeholder="Naziv kategorije" maxlength="60" />
+          <div class="flex flex-wrap gap-1.5">
+            @for (col of colors; track col.id) {
+              <button type="button" (click)="newCat.color = col.id" class="h-7 w-7 rounded-full border-2" [class]="col.dot + (newCat.color === col.id ? ' border-brand-dark' : ' border-white')" [title]="col.label"></button>
+            }
+          </div>
+          <button type="submit" class="btn-primary w-full !py-2" [disabled]="busy() || !newCat.name.trim()">Dodaj kategoriju</button>
+        </form>
+      }
+
+      <ul class="divide-y divide-gray-100">
+        @for (c of pl.categories(); track c.id; let first = $first, last = $last) {
+          <li class="py-2.5">
+            @if (editingCatId() === c.id) {
+              <div class="space-y-2">
+                <input class="form-input-sm" [(ngModel)]="editCat.name" maxlength="60" />
+                <div class="flex flex-wrap gap-1.5">
+                  @for (col of colors; track col.id) {
+                    <button type="button" (click)="editCat.color = col.id" class="h-6 w-6 rounded-full border-2" [class]="col.dot + (editCat.color === col.id ? ' border-brand-dark' : ' border-white')" [title]="col.label"></button>
+                  }
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn-primary !px-3 !py-1.5 !text-xs" (click)="saveCat(c)" [disabled]="busy()">Sačuvaj</button>
+                  <button class="btn-secondary !px-3 !py-1.5 !text-xs" (click)="editingCatId.set(null)">Otkaži</button>
+                </div>
+              </div>
+            } @else {
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" [class]="dotClass(c.color)"></span>
+                <span class="flex-grow text-sm font-semibold text-brand-dark">{{ c.name }}</span>
+                <button class="btn-icon" (click)="moveCat(c, -1)" [disabled]="first || busy()" title="Gore"><i class="fa-solid fa-chevron-up text-xs"></i></button>
+                <button class="btn-icon" (click)="moveCat(c, 1)" [disabled]="last || busy()" title="Dole"><i class="fa-solid fa-chevron-down text-xs"></i></button>
+                <button class="btn-icon" (click)="startEditCat(c)" title="Izmeni"><i class="fa-solid fa-pen text-xs"></i></button>
+                <button class="btn-icon hover:!text-red-600" (click)="deleteCat(c)" [disabled]="busy()" title="Obriši"><i class="fa-solid fa-trash text-xs"></i></button>
+              </div>
+            }
+          </li>
+        } @empty {
+          <li class="py-4 text-center text-sm text-gray-400">Nema kategorija.</li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <!-- Desna kolona: usluge po kategorijama -->
+  <div class="space-y-6 lg:col-span-8">
+    @for (g of grouped(); track g.category?.id ?? 'orphans') {
+      <div class="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div class="flex items-center gap-2 border-b border-gray-100 bg-gray-50 px-5 py-3">
+          @if (g.category) {
+            <span class="h-3 w-3 rounded-full" [class]="dotClass(g.category.color)"></span>
+            <h3 class="text-sm font-bold tracking-wide text-brand-dark uppercase">{{ g.category.name }}</h3>
+          } @else {
+            <i class="fa-solid fa-triangle-exclamation text-amber-500"></i>
+            <h3 class="text-sm font-bold tracking-wide text-amber-700 uppercase">Bez kategorije</h3>
+          }
+          <span class="ml-auto text-xs text-gray-400">{{ g.items.length }} usluga</span>
+        </div>
+
+        <ul class="divide-y divide-gray-100">
+          @for (item of g.items; track item.id; let first = $first, last = $last) {
+            <li class="px-5 py-3" [class.bg-gray-50]="!item.active">
+              @if (editingItemId() === item.id) {
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-12">
+                  <input class="form-input-sm sm:col-span-5" [(ngModel)]="editItem.name" maxlength="150" placeholder="Naziv" />
+                  <input class="form-input-sm sm:col-span-3" [(ngModel)]="editItem.price" maxlength="60" placeholder="Cena" />
+                  <select class="form-input-sm sm:col-span-4" [(ngModel)]="editItem.categoryId">
+                    @for (c of pl.categories(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+                  </select>
+                  <div class="flex gap-2 sm:col-span-12">
+                    <button class="btn-primary !px-3 !py-1.5 !text-xs" (click)="saveItem(item)" [disabled]="busy()">Sačuvaj</button>
+                    <button class="btn-secondary !px-3 !py-1.5 !text-xs" (click)="editingItemId.set(null)">Otkaži</button>
+                  </div>
+                </div>
+              } @else {
+                <div class="flex items-center gap-3">
+                  <div class="min-w-0 flex-grow">
+                    <p class="truncate text-sm font-semibold" [class.text-brand-dark]="item.active" [class.text-gray-400]="!item.active" [class.line-through]="!item.active">{{ item.name }}</p>
+                    @if (!item.active) { <p class="text-[11px] text-gray-400">Sakriveno sa sajta</p> }
+                  </div>
+                  <span class="text-sm font-bold whitespace-nowrap text-brand-dark">{{ item.price }}</span>
+                  <div class="flex shrink-0 items-center">
+                    <button class="btn-icon" (click)="moveItem(item, -1)" [disabled]="first || busy()" title="Gore"><i class="fa-solid fa-chevron-up text-xs"></i></button>
+                    <button class="btn-icon" (click)="moveItem(item, 1)" [disabled]="last || busy()" title="Dole"><i class="fa-solid fa-chevron-down text-xs"></i></button>
+                    <button class="btn-icon" (click)="toggleActive(item)" [disabled]="busy()" [title]="item.active ? 'Sakrij sa sajta' : 'Prikaži na sajtu'">
+                      <i class="fa-solid text-xs" [class.fa-eye]="item.active" [class.fa-eye-slash]="!item.active"></i>
+                    </button>
+                    <button class="btn-icon" (click)="startEditItem(item)" title="Izmeni"><i class="fa-solid fa-pen text-xs"></i></button>
+                    <button class="btn-icon hover:!text-red-600" (click)="deleteItem(item)" [disabled]="busy()" title="Obriši"><i class="fa-solid fa-trash text-xs"></i></button>
+                  </div>
+                </div>
+              }
+            </li>
+          } @empty {
+            <li class="px-5 py-6 text-center text-sm text-gray-400">Nema usluga u ovoj kategoriji.</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</div>
+
+@if (toast(); as t) {
+  <div class="fixed right-4 bottom-4 z-50 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg" [class]="t.ok ? 'bg-brand-dark' : 'bg-red-600'">
+    <i class="fa-solid mr-1" [class.fa-circle-check]="t.ok" [class.text-brand-lime]="t.ok" [class.fa-circle-exclamation]="!t.ok"></i> {{ t.text }}
+  </div>
+}

@@ -1,0 +1,86 @@
+<!-- Gornja info traka -->
+<div class="border-b border-gray-800 bg-brand-darker px-4 py-2 text-xs text-gray-300 sm:text-sm">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
+    <div class="flex items-center gap-4">
+      <span><i class="fa-solid fa-location-dot mr-1 text-brand-lime"></i> {{ site.address }}, Beograd</span>
+      <span class="hidden md:inline"><i class="fa-solid fa-clock mr-1 text-brand-lime"></i> {{ site.hoursShort }}</span>
+    </div>
+    <div class="flex items-center gap-4">
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin" class="flex items-center gap-1 font-semibold text-brand-lime hover:underline">
+          <i class="fa-solid fa-user-gear"></i> Admin panel
+        </a>
+      }
+      <a [href]="site.phoneHref" class="flex items-center gap-1 font-semibold transition-colors hover:text-brand-lime">
+        <i class="fa-solid fa-phone text-brand-lime"></i> {{ site.phoneDisplay }}
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Glavna navigacija -->
+<header class="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-20 items-center justify-between">
+      <a routerLink="/" class="flex items-center gap-3" (click)="closeMenu()">
+        <div class="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-brand-lime bg-white p-1 shadow-md">
+          <svg class="h-full w-full" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C8 2 6 5 6 8C6 12 7 13 7 18C7 19.5 8 21 9.5 21C11 21 11.5 19 12 19C12.5 19 13 21 14.5 21C16 21 17 19.5 17 18C17 13 18 12 18 8C18 5 16 2 12 2Z" fill="#8DC63F" fill-opacity="0.15" stroke="#8DC63F" stroke-width="1.8" />
+          </svg>
+        </div>
+        <div>
+          <span class="block text-2xl leading-none font-extrabold tracking-tight text-brand-dark">LMS <span class="text-brand-lime">DENTAL</span></span>
+          <span class="mt-1 block text-xs font-semibold tracking-widest text-gray-500 uppercase">Studio • Beograd</span>
+        </div>
+      </a>
+
+      <nav class="hidden space-x-8 text-sm font-medium md:flex">
+        @for (link of links; track link.path) {
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="!text-brand-lime font-bold"
+            [routerLinkActiveOptions]="{ exact: link.exact }"
+            class="text-gray-600 transition-colors hover:text-brand-lime"
+            >{{ link.label }}</a
+          >
+        }
+      </nav>
+
+      <div class="hidden items-center md:flex">
+        <a
+          routerLink="/kontakt"
+          class="rounded-full bg-brand-lime px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-lime-500/20 transition-all hover:-translate-y-0.5 hover:bg-brand-lime-hover active:translate-y-0"
+        >
+          <i class="fa-regular fa-calendar-check mr-2"></i>Zakažite pregled
+        </a>
+      </div>
+
+      <button
+        class="p-2 text-gray-600 hover:text-brand-dark focus:outline-none md:hidden"
+        (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Meni"
+      >
+        <i class="fa-solid text-2xl" [class.fa-bars]="!menuOpen()" [class.fa-xmark]="menuOpen()"></i>
+      </button>
+    </div>
+  </div>
+
+  @if (menuOpen()) {
+    <div class="space-y-2 border-b border-gray-200 bg-white px-4 pt-2 pb-4 md:hidden">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="!text-brand-dark bg-gray-50"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          (click)="closeMenu()"
+          class="block w-full rounded-lg px-3 py-2 text-left text-base font-semibold text-gray-600 hover:bg-gray-50"
+          >{{ link.label }}</a
+        >
+      }
+      <a routerLink="/kontakt" (click)="closeMenu()" class="mt-2 block w-full rounded-xl bg-brand-lime py-2.5 text-center font-semibold text-white shadow-sm">
+        Zakažite pregled
+      </a>
+    </div>
+  }
+</header>

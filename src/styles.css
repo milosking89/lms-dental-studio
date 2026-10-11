@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* Brend boje i font (preuzeto iz prototipa) */
+@theme {
+  --color-brand-lime: #8dc63f;
+  --color-brand-lime-hover: #7ab232;
+  --color-brand-dark: #1e232a;
+  --color-brand-darker: #13171c;
+  --color-brand-gray-bg: #f8faf6;
+  --color-brand-text-dark: #2c323a;
+  --color-brand-text-muted: #64748b;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Zajedničke klase za admin formulare */
+@layer components {
+  .form-label {
+    @apply mb-2 block text-xs font-bold text-gray-700 uppercase;
+  }
+  .form-input {
+    @apply w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm focus:border-brand-lime focus:outline-none;
+  }
+  .form-input-sm {
+    @apply w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm focus:border-brand-lime focus:outline-none;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-lime px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-lime-500/20 transition-colors hover:bg-brand-lime-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-gray-200 bg-white px-5 py-2.5 text-sm font-bold text-brand-dark transition-colors hover:bg-gray-50 disabled:opacity-50;
+  }
+  .btn-icon {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-gray-100 hover:text-brand-dark disabled:opacity-30;
+  }
+}
+
+.page-enter {
+  animation: page-fade 0.3s ease-in-out;
+}
+@keyframes page-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
