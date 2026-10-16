@@ -1,11 +1,11 @@
 <div class="border-b border-gray-100 bg-white py-12">
   <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-    <h1 class="mb-3 text-4xl font-extrabold text-brand-dark">O Našoj Ordinaciji</h1>
-    <p class="mx-auto max-w-2xl text-brand-text-muted">Posvećeni vašem zdravlju, lepoti osmeha i bezbolnim stomatološkim tretmanima.</p>
+    <h1 class="mb-3 text-4xl font-extrabold text-brand-dark">O meni</h1>
   </div>
 </div>
 
 <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+  <!-- Biografija -->
   <div class="mb-20 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
     <div class="lg:col-span-5">
       <div class="relative">
@@ -14,51 +14,75 @@
           [alt]="site.doctor"
           class="h-[450px] w-full rounded-3xl object-cover shadow-xl"
         />
-        <div class="absolute -right-6 -bottom-6 hidden rounded-2xl bg-brand-lime p-6 text-white shadow-lg sm:block">
-          <p class="text-3xl font-extrabold">10+</p>
-          <p class="text-xs font-semibold">Godina iskustva</p>
+        <div class="absolute -right-6 -bottom-6 hidden rounded-2xl bg-brand-lime p-5 text-white shadow-lg sm:block">
+          <i class="fa-solid fa-award mb-1 text-2xl"></i>
+          <p class="text-xs font-semibold">Sertifikovano<br />stručno usavršavanje</p>
         </div>
       </div>
     </div>
     <div class="space-y-6 lg:col-span-7">
-      <span class="text-sm font-bold tracking-widest text-brand-lime uppercase">Stručni Tim</span>
+      <span class="text-sm font-bold tracking-widest text-brand-lime uppercase">Doktor stomatologije</span>
       <h2 class="text-3xl font-extrabold text-brand-dark">{{ site.doctor }}</h2>
       <p class="leading-relaxed text-gray-600">
-        Osnivač i vodeći doktor stomatologije u <strong>LMS Dental Studio</strong>. Strast prema estetskoj stomatologiji i kontinuirano usavršavanje na
-        modernim seminarima omogućavaju joj da pacijentima pruži usluge po najvišim svetskim standardima.
+        Doktor stomatologije sa višegodišnjim iskustvom u privatnoj stomatološkoj praksi i kontinuiranim stručnim sertifikovanim usavršavanjem u
+        savremenim oblastima stomatologije i estetske medicine.
       </p>
       <p class="leading-relaxed text-gray-600">
-        Posebnu pažnju posvećuje individualnom pristupu i razbijanju straha od stomatologa. Svaki tretman se planira detaljno uz konsultaciju sa
-        pacijentom, težeći potpuno prirodnom i estetski besprekornom rezultatu.
+        Poseban fokus u radu usmeren je na <strong>estetsku stomatologiju</strong>, sa dodatnim edukacijama iz oblasti faseta i vinira, kao i na
+        savremene estetske procedure koje doprinose prirodnom i skladnom izgledu lica.
       </p>
-      <div class="grid grid-cols-2 gap-4 pt-4">
-        <div class="border-l-4 border-brand-lime pl-4">
-          <h4 class="font-bold text-brand-dark">Estetika i preciznost</h4>
-          <p class="text-xs text-gray-500">Najviši standardi u izradi protetike i faseta.</p>
-        </div>
-        <div class="border-l-4 border-brand-lime pl-4">
-          <h4 class="font-bold text-brand-dark">Bezbolne metode</h4>
-          <p class="text-xs text-gray-500">Ugodan i opušten ambijent tokom rada.</p>
-        </div>
-      </div>
     </div>
   </div>
 
-  <div class="rounded-3xl border border-gray-100 bg-white p-8 shadow-sm lg:p-12">
-    <div class="mx-auto mb-12 max-w-2xl text-center">
-      <h3 class="mb-2 text-2xl font-bold text-brand-dark">Naše Vrednosti</h3>
-      <p class="text-sm text-gray-500">Principi kojima se vodimo u svakodnevnom radu sa pacijentima</p>
-    </div>
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-      @for (v of values; track v.title) {
-        <div class="p-4 text-center">
-          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-lime-100 text-2xl text-brand-lime">
-            <i class="fa-solid" [class]="v.icon"></i>
+  <!-- Usavršavanje -->
+  <div class="mb-20 grid grid-cols-1 gap-6 md:grid-cols-2">
+    @for (e of education; track e.title) {
+      <div class="rounded-3xl border border-gray-100 bg-white p-8 shadow-sm">
+        <div class="mb-5 flex items-center gap-4">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-lime-100 text-xl text-brand-lime">
+            <i [class]="e.icon"></i>
           </div>
-          <h4 class="mb-2 text-lg font-bold text-brand-dark">{{ v.title }}</h4>
-          <p class="text-sm text-gray-500">{{ v.text }}</p>
+          <h3 class="text-lg font-bold text-brand-dark">{{ e.title }}</h3>
         </div>
-      }
+        <ul class="space-y-3">
+          @for (item of e.items; track item) {
+            <li class="flex items-start gap-3 text-gray-600">
+              <i class="fa-solid fa-circle-check mt-1 text-sm text-brand-lime"></i>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <!-- Lična reč -->
+  <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-dark to-brand-darker p-8 text-white shadow-xl lg:p-14">
+    <i class="fa-solid fa-quote-right pointer-events-none absolute -top-4 right-6 text-[10rem] text-white opacity-5"></i>
+    <div class="relative mx-auto max-w-3xl space-y-5">
+      <p class="text-2xl leading-snug font-bold sm:text-3xl">
+        Stomatologiju doživljavam kao spoj <span class="text-brand-lime">znanja, preciznosti i rada sa ljudima.</span>
+      </p>
+      <p class="leading-relaxed text-gray-300">
+        Tokom godina rada posebno sam naučila koliko je važno da se pacijent oseća sigurno i da ima poverenje u svog stomatologa. Zato svakom
+        pacijentu pristupam individualno i trudim se da svaki korak terapije bude jasno objašnjen.
+      </p>
+      <p class="leading-relaxed text-gray-300">
+        U radu mi je važno da rezultat ne bude samo estetski lep, već i funkcionalan, dugotrajan i u skladu sa prirodom lica i osmeha.
+      </p>
+      <p class="leading-relaxed text-gray-300">
+        LMS Dental Studio nastao je iz želje da pacijent na jednom mestu dobije stručnost, pažnju i odnos koji bih i sama očekivala od svog
+        stomatologa.
+      </p>
+      <div class="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-bold">{{ site.doctor }}</p>
+          <p class="text-xs text-gray-400">Osnivač, LMS Dental Studio</p>
+        </div>
+        <a routerLink="/kontakt" class="rounded-xl bg-brand-lime px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-brand-lime-hover">
+          <i class="fa-regular fa-calendar-check mr-2"></i>Zakažite pregled
+        </a>
+      </div>
     </div>
   </div>
 </div>

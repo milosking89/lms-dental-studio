@@ -1,17 +1,26 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../../shared/site-info';
 
 @Component({
   selector: 'app-about',
+  imports: [RouterLink],
   templateUrl: './about.html',
   host: { class: 'block page-enter' },
 })
 export class About {
   protected readonly site = SITE;
 
-  protected readonly values = [
-    { icon: 'fa-heart-pulse', title: 'Posvećenost Pacijentu', text: 'Slušamo vaše želje i potrebe, prilagođavajući svaki korak terapije vašem komforu.' },
-    { icon: 'fa-microscope', title: 'Savremena Oprema', text: 'Koristimo dokazane, vrhunske stomatološke materijale renomiranih svetskih brendova.' },
-    { icon: 'fa-handshake', title: 'Transparentnost', text: 'Jasno definisane cene i plan lečenja pre početka bilo kakvih radova na zubima.' },
+  protected readonly education = [
+    {
+      icon: 'fa-solid fa-tooth',
+      title: 'Stručno usavršavanje iz stomatologije',
+      items: ['Estetska stomatologija', 'Fasete i viniri', 'Savremeni protetski radovi i estetska rehabilitacija osmeha'],
+    },
+    {
+      icon: 'fa-solid fa-wand-magic-sparkles',
+      title: 'Stručno usavršavanje iz estetske medicine',
+      items: ['Botulinum toksin – Allergan', 'Dermalni fileri – Neuvia', 'Skin Tech – biorevitalizacija i savremeni tretmani kvaliteta kože'],
+    },
   ];
 }

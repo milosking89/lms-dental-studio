@@ -11,26 +11,25 @@
     <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
       <div class="space-y-6 text-center lg:col-span-7 lg:text-left">
         <span class="inline-flex items-center gap-2 rounded-full bg-lime-100 px-3 py-1.5 text-xs font-bold tracking-wide text-brand-lime-hover uppercase">
-          <span class="h-2 w-2 animate-pulse rounded-full bg-brand-lime"></span> Estetska i savremena stomatologija
+          <span class="h-2 w-2 animate-pulse rounded-full bg-brand-lime"></span> LMS Dental Studio • {{ site.doctor }}
         </span>
         <h1 class="text-4xl leading-tight font-extrabold text-brand-dark sm:text-5xl lg:text-6xl">
-          Zdrav i blistav osmeh koji uliva <span class="text-brand-lime underline decoration-lime-300 decoration-wavy">poverenje</span>.
+          Vaš osmeh. <span class="text-brand-lime">Naša posvećenost.</span>
         </h1>
         <p class="mx-auto max-w-2xl text-lg text-brand-text-muted lg:mx-0">
-          Dobrodošli u LMS Dental Studio. Pod stručnim vođstvom <strong>Dr. Žane Vlahović - Kovačević</strong>, pružamo kompletne stomatološke usluge
-          uz primenu najsavremenijih materijala i bezbolnih metoda.
+          Dobro došli u <strong>LMS Dental Studio</strong>, stomatološku ordinaciju u kojoj se iskustvo, savremena stomatologija i individualan pristup
+          pacijentu objedinjuju sa jednim ciljem – da Vaš osmeh bude zdrav, funkcionalan i prirodan.
+        </p>
+        <p class="mx-auto max-w-2xl text-base text-brand-text-muted lg:mx-0">
+          Na adresi Radnička 63, Beograd, već godinama gradimo odnos sa pacijentima zasnovan na poverenju, pažnji i otvorenoj komunikaciji.
         </p>
         <div class="flex flex-col justify-center gap-4 pt-2 sm:flex-row lg:justify-start">
           <a routerLink="/kontakt" class="rounded-xl bg-brand-lime px-8 py-4 text-base font-bold text-white shadow-lg shadow-lime-500/25 transition-all hover:-translate-y-0.5 hover:bg-brand-lime-hover">
-            <i class="fa-solid fa-calendar-check mr-2"></i> Zakažite besplatne konsultacije
+            <i class="fa-solid fa-calendar-check mr-2"></i> Zakažite pregled
           </a>
           <a routerLink="/cenovnik" class="rounded-xl border-2 border-gray-200 bg-white px-8 py-4 text-base font-bold text-brand-dark transition-all hover:bg-gray-50">
             <i class="fa-solid fa-list-ul mr-2 text-brand-lime"></i> Pogledajte cenovnik
           </a>
-        </div>
-        <div class="flex items-center justify-center gap-8 pt-6 text-sm font-medium text-gray-500 lg:justify-start">
-          <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-lg text-brand-lime"></i> Garancija kvaliteta</div>
-          <div class="flex items-center gap-2"><i class="fa-solid fa-face-smile text-lg text-brand-lime"></i> Bezbolni tretmani</div>
         </div>
       </div>
 
@@ -46,7 +45,7 @@
             <div class="mt-4 flex items-center justify-between rounded-xl bg-brand-dark p-4 text-white">
               <div>
                 <p class="text-sm font-bold">{{ site.doctor }}</p>
-                <p class="text-xs text-gray-400">Glavni stomatolog & osnivač</p>
+                <p class="text-xs text-gray-400">Doktor stomatologije • osnivač</p>
               </div>
               <span class="rounded-lg bg-brand-lime/20 px-3 py-1 text-xs font-semibold text-brand-lime">Radnička 63</span>
             </div>
@@ -57,7 +56,48 @@
   </div>
 </section>
 
-<!-- Aktuelno -->
+<!-- Stomatologija sa ličnim pristupom -->
+<section class="bg-white py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <span class="text-sm font-bold tracking-widest text-brand-lime uppercase">Naš pristup</span>
+        <h2 class="mt-3 text-3xl font-extrabold text-brand-dark sm:text-4xl">Stomatologija sa ličnim pristupom</h2>
+        <p class="mt-6 border-l-4 border-brand-lime pl-5 text-xl leading-relaxed font-semibold text-brand-dark">
+          Smatramo da kvalitetna stomatologija počinje dobrim razgovorom.
+        </p>
+      </div>
+      <div class="space-y-5 leading-relaxed text-gray-600 lg:col-span-7">
+        <p>
+          Pre nego što započnemo terapiju, želimo da razumemo Vaše potrebe, očekivanja i eventualne strahove. Svaki plan terapije kreiramo
+          individualno, uz jasno objašnjenje svih mogućnosti.
+        </p>
+        <p>
+          Naš cilj nije samo da rešimo problem koji postoji danas, već da zajedno sa Vama napravimo plan za dugoročno očuvanje zdravlja Vaših
+          zuba i desni.
+        </p>
+        <div class="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+          <div class="rounded-2xl bg-brand-gray-bg p-5">
+            <i class="fa-solid fa-microscope mb-3 text-xl text-brand-lime"></i>
+            <p class="text-sm">Kombinujemo iskustvo i savremene stomatološke metode kako bismo pružili sigurnu, preciznu i kvalitetnu terapiju.</p>
+          </div>
+          <div class="rounded-2xl bg-brand-gray-bg p-5">
+            <i class="fa-solid fa-comments mb-3 text-xl text-brand-lime"></i>
+            <p class="text-sm">
+              Posebnu pažnju posvećujemo tome da pacijent razume svoje stanje, mogućnosti lečenja i očekivani rezultat – jer smatramo da se
+              najbolje odluke donose zajedno.
+            </p>
+          </div>
+        </div>
+        <a routerLink="/o-nama" class="inline-flex items-center gap-1 pt-2 text-sm font-bold text-brand-lime hover:text-brand-lime-hover">
+          Upoznajte doktorku <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Aktuelno
 <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
   <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-dark to-brand-darker p-6 text-white shadow-xl lg:p-8">
     <i class="fa-solid fa-bullhorn absolute -right-10 -bottom-10 text-9xl opacity-10"></i>
@@ -82,8 +122,7 @@
     </div>
   </div>
 </section>
-
-<!-- Usluge -->
+Usluge
 <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
   <div class="mx-auto mb-16 max-w-3xl text-center">
     <h2 class="mb-4 text-3xl font-extrabold text-brand-dark">Naše Stomatološke Usluge</h2>
@@ -103,4 +142,4 @@
       </div>
     }
   </div>
-</section>
+</section> -->

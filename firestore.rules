@@ -1,0 +1,51 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admin = korisnik čiji UID postoji kao dokument u kolekciji `admins`
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function str(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // Lista admina – korisnik sme da pročita samo svoj dokument, upis samo iz konzole
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Obaveštenje na početnoj (site/notice)
+    match /site/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Cenovnik
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /prices/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Zahtevi sa kontakt forme: svako može da pošalje, samo admin čita/menja
+    match /appointments/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name', 'phone', 'service', 'preferredDate', 'note', 'status', 'createdAt'])
+        && str(request.resource.data.name, 2, 100)
+        && str(request.resource.data.phone, 6, 20)
+        && str(request.resource.data.service, 0, 100)
+        && str(request.resource.data.preferredDate, 0, 10)
+        && str(request.resource.data.note, 0, 1000)
+        && request.resource.data.status == 'novo'
+        && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}

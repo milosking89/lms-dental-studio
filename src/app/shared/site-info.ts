@@ -1,7 +1,7 @@
 /** Osnovni podaci o ordinaciji – na jednom mestu. */
 export const SITE = {
   name: 'LMS Dental Studio',
-  doctor: 'Dr. Žana Vlahović - Kovačević',
+  doctor: 'Dr Žana Vlahović Kovačević',
   address: 'Radnička 63, Čukarica',
   city: '11000 Beograd, Srbija',
   phoneDisplay: '064 18 205 30',
