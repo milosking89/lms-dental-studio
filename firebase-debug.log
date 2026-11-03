@@ -1,0 +1,40 @@
+[debug] [2026-11-03T18:06:05.234Z] ----------------------------------------------------------------------
+[debug] [2026-11-03T18:06:05.239Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\milos.ivankovic\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting
+[debug] [2026-11-03T18:06:05.239Z] CLI Version:   15.34.0
+[debug] [2026-11-03T18:06:05.240Z] Platform:      win32
+[debug] [2026-11-03T18:06:05.240Z] Node Version:  v22.17.0
+[debug] [2026-11-03T18:06:05.240Z] Detected Agent: unknown
+[debug] [2026-11-03T18:06:05.240Z] Time:          Tue Nov 03 2026 19:06:05 GMT+0100 (Central European Standard Time)
+[debug] [2026-11-03T18:06:05.241Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-11-03T18:06:05.260Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-11-03T18:06:25.474Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-11-03T18:06:25.475Z] > authorizing via signed-in user (milosdevelop89@gmail.com)
+[debug] [2026-11-03T18:06:25.475Z] [iam] checking project lms-dental-studio for permissions ["firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-11-03T18:06:25.477Z] Checked if tokens are valid: false, expires at: 1792437347203
+[debug] [2026-11-03T18:06:25.477Z] Checked if tokens are valid: false, expires at: 1792437347203
+[debug] [2026-11-03T18:06:25.477Z] > refreshing access token with scopes: []
+[debug] [2026-11-03T18:06:25.484Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-11-03T18:06:25.484Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-03T18:06:25.831Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-11-03T18:06:25.832Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-11-03T18:06:25.863Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/lms-dental-studio:testIamPermissions [none]
+[debug] [2026-11-03T18:06:25.863Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/lms-dental-studio:testIamPermissions  x-goog-user-project=lms-dental-studio
+[debug] [2026-11-03T18:06:25.863Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/lms-dental-studio:testIamPermissions {"permissions":["firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-11-03T18:06:25.978Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-11-03T18:06:25.978Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-11-03T18:06:26.923Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/lms-dental-studio:testIamPermissions 403
+[debug] [2026-11-03T18:06:26.923Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/lms-dental-studio:testIamPermissions {"error":{"code":403,"message":"Caller does not have required permission to use project lms-dental-studio. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=lms-dental-studio and then retry. Propagation of the new permission may take a few minutes.","status":"PERMISSION_DENIED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"USER_PROJECT_DENIED","domain":"googleapis.com","metadata":{"consumer":"projects/lms-dental-studio","consoleUrl":"https://console.developers.google.com/iam-admin/iam?project=lms-dental-studio","containerInfo":"lms-dental-studio","service":"cloudresourcemanager.googleapis.com"}},{"@type":"type.googleapis.com/google.rpc.LocalizedMessage","locale":"en-US","message":"Caller does not have required permission to use project lms-dental-studio. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=lms-dental-studio and then retry. Propagation of the new permission may take a few minutes."},{"@type":"type.googleapis.com/google.rpc.Help","links":[{"description":"Google developer console IAM admin","url":"https://console.developers.google.com/iam-admin/iam?project=lms-dental-studio"}]}]}}
+[debug] [2026-11-03T18:06:26.924Z] [iam] error while checking permissions, command may fail: Request to https://cloudresourcemanager.googleapis.com/v1/projects/lms-dental-studio:testIamPermissions had HTTP Error: 403, Caller does not have required permission to use project lms-dental-studio. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=lms-dental-studio and then retry. Propagation of the new permission may take a few minutes.
+[debug] [2026-11-03T18:06:26.925Z] Checked if tokens are valid: true, expires at: 1793732784832
+[debug] [2026-11-03T18:06:26.925Z] Checked if tokens are valid: true, expires at: 1793732784832
+[debug] [2026-11-03T18:06:26.925Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/lms-dental-studio [none]
+[debug] [2026-11-03T18:06:27.533Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/lms-dental-studio 403
+[debug] [2026-11-03T18:06:27.534Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/lms-dental-studio {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2026-11-03T18:06:27.534Z] Request to https://firebase.googleapis.com/v1beta1/projects/lms-dental-studio had HTTP Error: 403, The caller does not have permission
+[debug] [2026-11-03T18:06:28.218Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/lms-dental-studio had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\milos.ivankovic\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\milos.ivankovic\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:415:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[error] 
+[error] Error: Failed to get Firebase project lms-dental-studio. Please make sure the project exists and your account has permission to access it.

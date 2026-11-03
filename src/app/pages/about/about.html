@@ -56,6 +56,51 @@
     }
   </div>
 
+  <!-- Sertifikati (lista: src/app/shared/certificates.ts, slike: public/images/sertifikati/) -->
+  <section class="mb-20">
+    <div class="mb-10 text-center">
+      <span class="text-sm font-bold tracking-widest text-brand-lime uppercase">Sertifikati</span>
+      <h2 class="mt-2 text-3xl font-extrabold text-brand-dark">Diplome i sertifikati</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-gray-500">Kontinuirano usavršavanje u savremenoj stomatologiji i estetskoj medicini.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
+      @for (c of certificates; track c.title; let i = $index) {
+        <figure class="group">
+          @if (hasImage(c)) {
+            <button
+              type="button"
+              (click)="openCertificate(i)"
+              class="relative block aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg focus:ring-2 focus:ring-brand-lime focus:outline-none"
+              [attr.aria-label]="'Otvori sertifikat: ' + c.title"
+            >
+              <img [src]="certSrc(c)" [alt]="c.title" loading="lazy" (error)="markMissing(c)" class="h-full w-full rounded-xl object-contain" />
+              <span class="absolute inset-0 flex items-center justify-center bg-brand-dark/0 transition-colors group-hover:bg-brand-dark/40">
+                <span class="flex h-12 w-12 scale-75 items-center justify-center rounded-full bg-white text-brand-dark opacity-0 shadow-lg transition-all group-hover:scale-100 group-hover:opacity-100">
+                  <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </span>
+              </span>
+            </button>
+          } @else {
+            <!-- Privremeni okvir dok slika ne postoji -->
+            <div class="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-lime-200 bg-lime-50/60 p-4 text-center">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-brand-lime shadow-sm">
+                <i class="fa-solid fa-award"></i>
+              </span>
+              <span class="text-xs font-semibold text-brand-lime-hover">Sertifikat</span>
+            </div>
+          }
+          <figcaption class="mt-3 px-1">
+            <p class="text-sm font-bold text-brand-dark sm:text-base">{{ c.title }}</p>
+            @if (certMeta(c)) {
+              <p class="text-xs text-gray-500">{{ certMeta(c) }}</p>
+            }
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </section>
+
   <!-- Lična reč -->
   <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-dark to-brand-darker p-8 text-white shadow-xl lg:p-14">
     <i class="fa-solid fa-quote-right pointer-events-none absolute -top-4 right-6 text-[10rem] text-white opacity-5"></i>
@@ -79,10 +124,35 @@
           <p class="font-bold">{{ site.doctor }}</p>
           <p class="text-xs text-gray-400">Osnivač, LMS Dental Studio</p>
         </div>
-        <a routerLink="/kontakt" class="rounded-xl bg-brand-lime px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-brand-lime-hover">
+        <a routerLink="/contact" class="rounded-xl bg-brand-lime px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-brand-lime-hover">
           <i class="fa-regular fa-calendar-check mr-2"></i>Zakažite pregled
         </a>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Sertifikat preko celog ekrana -->
+@if (openCert(); as c) {
+  <div class="fixed inset-0 z-[100] flex items-center justify-center bg-brand-darker/90 p-4 backdrop-blur-sm" (click)="closeCertificate()" role="dialog" aria-modal="true" [attr.aria-label]="c.title">
+    <button type="button" class="absolute top-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-xl text-white transition-colors hover:bg-white/20" (click)="closeCertificate()" aria-label="Zatvori">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button type="button" class="absolute left-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-6" (click)="$event.stopPropagation(); nextCertificate(-1)" aria-label="Prethodni">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button type="button" class="absolute right-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6" (click)="$event.stopPropagation(); nextCertificate(1)" aria-label="Sledeći">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <figure class="max-w-4xl text-center" (click)="$event.stopPropagation()">
+      <img [src]="certSrc(c)" [alt]="c.title" class="mx-auto max-h-[78vh] w-auto rounded-xl bg-white shadow-2xl" />
+      <figcaption class="mt-4 text-white">
+        <p class="font-bold">{{ c.title }}</p>
+        @if (certMeta(c)) {
+          <p class="text-sm text-gray-400">{{ certMeta(c) }}</p>
+        }
+      </figcaption>
+    </figure>
+  </div>
+}

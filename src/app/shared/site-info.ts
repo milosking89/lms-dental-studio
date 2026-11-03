@@ -14,7 +14,7 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { path: '/', label: 'Početna', exact: true },
-  { path: '/o-nama', label: 'O nama', exact: false },
-  { path: '/cenovnik', label: 'Cenovnik', exact: false },
-  { path: '/kontakt', label: 'Kontakt', exact: false },
+  { path: '/about', label: 'O nama', exact: false },
+  { path: '/price-list', label: 'Cenovnik usluga', exact: false },
+  { path: '/contact', label: 'Kontakt', exact: false },
 ];
