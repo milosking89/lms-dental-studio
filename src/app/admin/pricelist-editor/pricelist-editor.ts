@@ -113,6 +113,14 @@ export class PricelistEditor {
     return this.run(() => this.pl.seedDefaults(), 'Početni cenovnik je učitan.');
   }
 
+  replaceWithSeed() {
+    const ok = confirm(
+      'Ovo će OBRISATI sve postojeće kategorije i usluge u bazi i upisati cenovnik iz koda (seed-data.ts).\n\nNastaviti?',
+    );
+    if (!ok) return;
+    return this.run(() => this.pl.replaceWithSeed(), 'Cenovnik je zamenjen.');
+  }
+
   private async run(fn: () => Promise<unknown>, success?: string) {
     this.busy.set(true);
     try {

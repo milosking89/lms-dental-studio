@@ -108,6 +108,21 @@ export class PricelistService {
     return this.swapOrder('prices', sameCategory, id, direction);
   }
 
+  /** Briše ceo postojeći cenovnik (kategorije + usluge) i upisuje cenovnik iz seed-data.ts */
+  async replaceWithSeed() {
+    const batch = writeBatch(db);
+    for (const c of this.categories()) batch.delete(doc(this.categoriesCol, c.id));
+    for (const i of this.items()) batch.delete(doc(this.pricesCol, i.id));
+    for (const c of SEED_CATEGORIES) {
+      const { id, ...data } = c;
+      batch.set(doc(this.categoriesCol, id), data);
+    }
+    for (const item of SEED_ITEMS) {
+      batch.set(doc(this.pricesCol), item);
+    }
+    await batch.commit();
+  }
+
   /** Upisuje početni cenovnik (samo kad je baza prazna). */
   async seedDefaults() {
     const batch = writeBatch(db);

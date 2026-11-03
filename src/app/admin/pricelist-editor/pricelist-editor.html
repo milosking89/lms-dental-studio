@@ -92,6 +92,14 @@
         }
       </ul>
     </div>
+
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+      <p class="text-sm font-bold text-amber-900"><i class="fa-solid fa-rotate mr-1"></i> Učitaj cenovnik iz koda</p>
+      <p class="mt-1 text-xs text-amber-800">Briše sve kategorije i usluge u bazi i upisuje cenovnik iz fajla <code>seed-data.ts</code>.</p>
+      <button class="btn-secondary mt-3 w-full !border-amber-300 !py-2 !text-xs" (click)="replaceWithSeed()" [disabled]="busy() || pl.usingFallback()">
+        Zameni cenovnik
+      </button>
+    </div>
   </div>
 
   <!-- Desna kolona: usluge po kategorijama -->

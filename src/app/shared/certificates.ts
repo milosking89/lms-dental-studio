@@ -21,10 +21,10 @@ export interface Certificate {
 export const CERTIFICATES_FOLDER = 'images/sertifikati/';
 
 export const CERTIFICATES: Certificate[] = [
-  { title: 'Estetska stomatologija', issuer: '', year: '', image: 'estetska-stomatologija.jpg' },
-  { title: 'Fasete i viniri', issuer: '', year: '', image: 'fasete-viniri.jpg' },
-  { title: 'Protetska rehabilitacija osmeha', issuer: '', year: '', image: 'protetika.jpg' },
-  { title: 'Botulinum toksin', issuer: 'Allergan', year: '', image: 'botox-allergan.jpg' },
-  { title: 'Dermalni fileri', issuer: 'Neuvia', year: '', image: 'fileri-neuvia.jpg' },
-  { title: 'Skin Tech – biorevitalizacija', issuer: 'Skin Tech', year: '', image: 'skin-tech.jpg' },
+  { title: 'Sertifikat 1', issuer: '', year: '', image: 'estetska-stomatologija.jpg' },
+  { title: 'Sertifikat 2', issuer: '', year: '', image: 'fasete-viniri.jpg' },
+  { title: 'Sertifikat 3', issuer: '', year: '', image: 'protetika.jpg' },
+  { title: 'Sertifikat 4', issuer: '', year: '', image: 'botox-allergan.jpg' },
+  { title: 'Sertifikat 5', issuer: '', year: '', image: 'fileri-neuvia.jpg' },
+  { title: 'Sertifikat 6', issuer: '', year: '', image: 'skin-tech.jpg' },
 ];
