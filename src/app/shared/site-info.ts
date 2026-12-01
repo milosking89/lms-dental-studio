@@ -6,9 +6,9 @@ export const SITE = {
   city: '11000 Beograd, Srbija',
   phoneDisplay: '064 18 205 30',
   phoneHref: 'tel:0641820530',
-  hoursShort: 'Pon - Pet: 10:00 - 19:00',
-  hoursWeek: 'Ponedeljak - Petak: 10:00 - 19:00',
-  hoursWeekend: 'Subota i Nedelja: Po zakazivanju',
+  hoursShort: 'Pon - Pet: 12:00 - 20:00',
+  hoursWeek: 'Ponedeljak - Petak: 12:00 - 20:00',
+  hoursWeekend: 'Subota i Nedelja: Ne radimo',
   mapEmbed: 'https://maps.google.com/maps?q=Radni%C4%8Dka%2063%20Beograd&t=&z=15&ie=UTF8&iwloc=&output=embed',
 };
 
